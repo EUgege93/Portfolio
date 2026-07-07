@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eromosele Ugege | Software, AI &amp; Consulting Implementation Specialist</title>
+<style>
+  :root{
+    --navy:#3E7CB1;
+    --navy-dark:#F3F5F7;
+    --teal:#2FC4B3;
+    --mint:rgba(47,196,179,0.12);
+    --skyblue:rgba(62,124,177,0.14);
+    --ink:#F2F3F5;
+    --grey:#A6ACB8;
+    --line:#2B2D31;
+    --bg:#0D0E10;
+    --card:#1B1C20;
+    --deep:#08151F;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.65;
+  }
+  h1,h2,.serif{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px;}
+  [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+  [data-reveal].in{opacity:1;transform:translateY(0);}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(13,14,16,0.85);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);}
+  nav.wrap{display:flex;align-items:center;justify-content:space-between;height:68px;}
+  .brand{font-weight:700;font-size:17px;color:var(--navy-dark);}
+  .navlinks{display:flex;gap:26px;font-size:13.5px;font-weight:600;color:var(--grey);}
+  .navlinks a:hover{color:var(--teal);}
+
+  .hero{padding:80px 0 60px;}
+  .hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:48px;align-items:center;}
+  .kicker{font-size:14px;font-weight:600;color:var(--teal);letter-spacing:.04em;margin-bottom:14px;}
+  h1{font-size:46px;line-height:1.14;font-weight:700;color:var(--navy-dark);margin-bottom:16px;}
+  h1 .accent{color:var(--teal);font-style:italic;}
+  .hero p.lead{font-size:16.5px;color:var(--grey);max-width:480px;margin-bottom:26px;}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px;}
+  .btn{display:inline-block;padding:13px 24px;border-radius:10px;font-size:14px;font-weight:600;border:1px solid transparent;transition:transform .15s ease;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--navy);color:#fff;}
+  .btn-secondary{background:var(--card);color:var(--ink);border-color:var(--line);}
+  .social-row{display:flex;gap:18px;font-size:13.5px;color:var(--grey);}
+  .social-row a:hover{color:var(--navy);}
+
+  .avatar-wrap{position:relative;display:flex;align-items:center;justify-content:center;}
+  .avatar-card{
+    width:100%;aspect-ratio:1/1;max-width:340px;border-radius:28px;
+    background:linear-gradient(155deg,var(--navy) 0%, var(--teal) 100%);
+    display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+  }
+  .avatar-card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 25% 20%, rgba(255,255,255,0.18), transparent 55%);}
+  .avatar-mono{font-size:96px;font-weight:700;color:rgba(255,255,255,0.92);font-family:Georgia,serif;position:relative;z-index:1;}
+  .float-badge{
+    position:absolute;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,0.45);
+    padding:10px 16px;font-size:12.5px;font-weight:600;color:var(--ink);display:flex;flex-direction:column;
+  }
+  .float-badge .n{font-size:18px;font-weight:700;color:var(--teal);}
+  .fb-1{top:6%;left:-8%;}
+  .fb-2{bottom:8%;right:-10%;}
+  .fb-3{bottom:-6%;left:18%;}
+
+  section{padding:60px 0;}
+  section.alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .eyebrow-lbl{font-size:13px;font-weight:600;color:var(--teal);letter-spacing:.04em;margin-bottom:8px;}
+  h2.section-title{font-size:28px;margin-bottom:8px;color:var(--navy-dark);}
+  p.section-sub{color:var(--grey);font-size:15px;max-width:600px;margin-bottom:36px;}
+
+  .service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .service-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 20px;}
+  .service-card .num{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:10px;}
+  .service-card h3{font-size:16px;font-weight:700;color:var(--navy-dark);margin-bottom:8px;}
+  .service-card p{font-size:13.5px;color:var(--grey);margin-bottom:14px;}
+  .service-tags{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--navy);}
+  .service-tags span::before{content:"— ";color:var(--teal);}
+
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:start;}
+  .about-text{font-size:15.5px;color:var(--ink);}
+  .approach-step{display:flex;gap:14px;margin-top:18px;}
+  .approach-step .step-num{font-size:20px;font-weight:700;color:var(--teal);font-family:Georgia,serif;}
+  .approach-step div p{font-size:14px;color:var(--grey);}
+  .approach-step div h4{font-size:14.5px;font-weight:700;color:var(--navy-dark);margin-bottom:2px;}
+
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px;}
+  .stat-box{background:var(--mint);border:1px solid var(--line);border-radius:16px;padding:18px 16px;text-align:center;}
+  .stat-box .n{font-size:24px;font-weight:700;color:var(--teal);}
+  .stat-box .l{font-size:12px;color:var(--grey);margin-top:2px;}
+
+  .skill-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+  .skill-group h4{font-size:13px;font-weight:700;color:var(--navy-dark);letter-spacing:.03em;text-transform:uppercase;margin-bottom:10px;}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .skill-tags span{font-size:13px;font-weight:500;color:var(--ink);background:var(--skyblue);border:1px solid var(--line);padding:6px 13px;border-radius:20px;}
+
+  .impl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .impl-card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;}
+  .impl-top{height:8px;background:linear-gradient(90deg,var(--navy),var(--teal));}
+  .impl-body{padding:22px 20px;}
+  .impl-body .k{font-size:11px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.03em;}
+  .impl-body h3{font-size:16px;font-weight:700;color:var(--navy-dark);margin:6px 0 10px;}
+  .impl-body p{font-size:13.5px;color:var(--grey);margin-bottom:14px;}
+  .impl-outcome{font-size:12.5px;font-weight:600;color:var(--teal);border-top:1px dashed var(--line);padding-top:12px;}
+
+  .contact-card{background:linear-gradient(155deg,var(--deep),var(--navy));border-radius:24px;padding:40px;color:#fff;display:grid;grid-template-columns:1.3fr 0.7fr;gap:30px;align-items:center;}
+  .contact-card h2{color:#fff;font-size:26px;margin-bottom:10px;}
+  .contact-card p{color:#C9D7E4;font-size:14.5px;max-width:420px;margin-bottom:20px;}
+  .contact-links{display:flex;flex-direction:column;gap:10px;font-size:14px;}
+  .contact-links a{color:#DCE9F5;}
+  .contact-links a:hover{color:var(--teal-light,#7FE0D2);}
+  .qr-box{background:#fff;border-radius:16px;padding:16px;text-align:center;}
+  .qr-box img{width:100%;max-width:120px;border-radius:8px;}
+  .qr-box p{color:var(--grey);font-size:11.5px;margin-top:8px;}
+
+  footer{padding:44px 0;text-align:center;}
+  footer p{color:var(--grey);font-size:13px;}
+  footer .social-row{justify-content:center;margin-top:12px;}
+
+  @media (max-width:820px){
+    .hero-grid{grid-template-columns:1fr;}
+    .avatar-wrap{order:-1;margin-bottom:20px;}
+    .service-grid{grid-template-columns:repeat(2,1fr);}
+    .about-grid{grid-template-columns:1fr;}
+    .skill-groups{grid-template-columns:1fr;}
+    .impl-grid{grid-template-columns:1fr;}
+    .contact-card{grid-template-columns:1fr;}
+    .navlinks{display:none;}
+    h1{font-size:34px;}
+  }
+
+  .chat-toggle{
+    position:fixed;bottom:24px;right:24px;z-index:100;
+    background:linear-gradient(155deg,var(--navy),var(--teal));color:#fff;border:none;cursor:pointer;
+    padding:14px 20px;border-radius:30px;font-size:13.5px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    display:flex;align-items:center;gap:8px;
+  }
+  .chat-toggle:hover{transform:translateY(-2px);}
+  .chat-panel{
+    position:fixed;bottom:88px;right:24px;z-index:100;width:340px;max-width:calc(100vw - 32px);
+    background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,0.55);
+    display:none;flex-direction:column;overflow:hidden;max-height:70vh;
+  }
+  .chat-panel.open{display:flex;}
+  .chat-head{padding:16px 18px;background:linear-gradient(155deg,var(--deep),var(--navy));color:#fff;}
+  .chat-head .t{font-size:14.5px;font-weight:700;}
+  .chat-head .s{font-size:12px;color:#C9D7E4;margin-top:2px;}
+  .chat-body{padding:14px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:10px;min-height:180px;}
+  .chat-msg{font-size:13.5px;line-height:1.5;padding:10px 13px;border-radius:12px;max-width:88%;}
+  .chat-msg.bot{background:rgba(255,255,255,0.05);border:1px solid var(--line);color:var(--ink);align-self:flex-start;}
+  .chat-msg.user{background:var(--navy);color:#fff;align-self:flex-end;}
+  .chat-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 12px;}
+  .chat-chips span{font-size:11.5px;color:var(--teal);border:1px solid var(--line);padding:5px 10px;border-radius:14px;cursor:pointer;}
+  .chat-chips span:hover{background:var(--mint);}
+  .chat-input-row{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);}
+  .chat-input-row input{
+    flex:1;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;
+    font-size:13px;color:var(--ink);outline:none;
+  }
+  .chat-input-row button{background:var(--teal);color:#06322D;border:none;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand">Eromosele Ugege</div>
+    <div class="navlinks">
+      <a href="#what-i-do">What I do</a>
+      <a href="#about">About</a>
+      <a href="#competencies">Competencies</a>
+      <a href="#implementations">Implementations</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div data-reveal>
+      <div class="kicker">I am Eromosele</div>
+      <h1>Implementation specialist for <span class="accent">software, AI &amp; consulting</span></h1>
+      <p class="lead">Five-plus years leading enterprise SaaS, automation and AI-enabled implementations across healthcare and regulated industries, from the first scoping conversation through go live and into adoption that lasts.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:eromoseleugege@gmail.com">Let's talk</a>
+        <a class="btn btn-secondary" href="https://linkedin.com/in/eromoseleugege" target="_blank" rel="noopener">View LinkedIn</a>
+      </div>
+      <div class="social-row">
+        <span>Leeds, UK</span>
+        <a href="mailto:eromoseleugege@gmail.com">eromoseleugege@gmail.com</a>
+        <a href="tel:+447543731958">+44 7543 731958</a>
+      </div>
+    </div>
+    <div class="avatar-wrap" data-reveal>
+      <div class="avatar-card">
+        <span class="avatar-mono">EU</span>
+      </div>
+      <div class="float-badge fb-1"><span class="n">5+</span>Years delivering</div>
+      <div class="float-badge fb-2"><span class="n">63</span>NHS services</div>
+      <div class="float-badge fb-3"><span class="n">80%+</span>Satisfaction</div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="what-i-do">
+  <div class="wrap" data-reveal>
+    <div class="eyebrow-lbl">What I do</div>
+    <h2 class="section-title">Delivering software, AI and advisory work that sticks</h2>
+    <p class="section-sub">Four ways I work with an organisation, from first workshop to sustained adoption.</p>
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="num">01</div>
+        <h3>Software implementation</h3>
+        <p>End-to-end delivery of enterprise SaaS and ERP platforms, from mobilisation through go live.</p>
+        <div class="service-tags"><span>Governance &amp; RAID</span><span>Zero schedule slippage</span></div>
+      </div>
+      <div class="service-card">
+        <div class="num">02</div>
+        <h3>AI &amp; automation adoption</h3>
+        <p>Turning RPA, OCR and NLP tools from a pilot into something teams rely on daily.</p>
+        <div class="service-tags"><span>40% faster processing</span><span>Change-ready rollout</span></div>
+      </div>
+      <div class="service-card">
+        <div class="num">03</div>
+        <h3>Consulting &amp; advisory</h3>
+        <p>Trusted advisor to executive sponsors, translating complexity into a plan the team can act on.</p>
+        <div class="service-tags"><span>Executive trust</span><span>Straight answers</span></div>
+      </div>
+      <div class="service-card">
+        <div class="num">04</div>
+        <h3>Coaching &amp; capability</h3>
+        <p>Mentoring analysts and coaching service leads so a team can run the system without me.</p>
+        <div class="service-tags"><span>Playbooks &amp; SOPs</span><span>Bench strength</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid" data-reveal>
+    <div>
+      <div class="eyebrow-lbl">About me</div>
+      <h2 class="section-title">Implementation is a people problem first</h2>
+      <p class="about-text">I own enterprise software and AI-enabled implementations end to end. I run governance forums and steering groups with senior stakeholders, consult on where automation genuinely helps versus where it just adds noise, and coach the teams who inherit the system so it keeps running without me in the room. I currently lead multiple concurrent implementations across a major NHS trust, and I'm equally comfortable presenting to executive sponsors or working through a workflow problem with the team who has to live with it.</p>
+      <div class="approach-step">
+        <div class="step-num">01</div>
+        <div><h4>Understand stakeholders and goals</h4><p>Discovery workshops that surface what actually matters, not just what's written in the brief.</p></div>
+      </div>
+      <div class="approach-step">
+        <div class="step-num">02</div>
+        <div><h4>Build the delivery plan</h4><p>Milestones, RAID logs and governance packs that hold up under scrutiny.</p></div>
+      </div>
+      <div class="approach-step">
+        <div class="step-num">03</div>
+        <div><h4>Coach for adoption that lasts</h4><p>Training, playbooks and handovers so the platform is still in use long after I've moved on.</p></div>
+      </div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-box"><div class="n">5+</div><div class="l">Years delivering implementations</div></div>
+      <div class="stat-box"><div class="n">63</div><div class="l">Services in one live programme</div></div>
+      <div class="stat-box"><div class="n">80%+</div><div class="l">Satisfaction at go live</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="competencies">
+  <div class="wrap" data-reveal>
+    <div class="eyebrow-lbl">Core competencies</div>
+    <h2 class="section-title">Skills across delivery, people and governance</h2>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <h4>Implementation &amp; delivery</h4>
+        <div class="skill-tags"><span>Enterprise SaaS delivery</span><span>Multi-site rollouts</span><span>Discovery workshops</span></div>
+      </div>
+      <div class="skill-group">
+        <h4>AI &amp; automation</h4>
+        <div class="skill-tags"><span>AI adoption</span><span>RPA</span><span>OCR &amp; NLP automation</span></div>
+      </div>
+      <div class="skill-group">
+        <h4>People &amp; change</h4>
+        <div class="skill-tags"><span>Consulting &amp; advisory</span><span>Coaching &amp; mentoring</span><span>Stakeholder management</span></div>
+      </div>
+      <div class="skill-group">
+        <h4>Governance &amp; method</h4>
+        <div class="skill-tags"><span>RAID reporting</span><span>Risk resolution</span><span>PRINCE2 &amp; Agile</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="implementations">
+  <div class="wrap" data-reveal>
+    <div class="eyebrow-lbl">Key implementations</div>
+    <h2 class="section-title">A sample of programmes I've led</h2>
+    <p class="section-sub">Every engagement runs the same way: understand the stakeholders, build the plan, coach the team to keep it running.</p>
+    <div class="impl-grid">
+      <div class="impl-card">
+        <div class="impl-top"></div>
+        <div class="impl-body">
+          <div class="k">NHS · Healthcare SaaS</div>
+          <h3>Patient Information Hub</h3>
+          <p>Sole implementation lead for a SaaS platform serving 120+ stakeholders across a major NHS community trust.</p>
+          <div class="impl-outcome">Outcome: over 80% satisfaction at go live, zero schedule slippage.</div>
+        </div>
+      </div>
+      <div class="impl-card">
+        <div class="impl-top"></div>
+        <div class="impl-body">
+          <div class="k">Enterprise · ERP &amp; CRM</div>
+          <h3>Workday ERP &amp; CRM rollout</h3>
+          <p>End-to-end delivery across business units with competing priorities, from onboarding through hypercare.</p>
+          <div class="impl-outcome">Outcome: zero disruption during phased cutover to hybrid cloud.</div>
+        </div>
+      </div>
+      <div class="impl-card">
+        <div class="impl-top"></div>
+        <div class="impl-body">
+          <div class="k">Telecoms · AI automation</div>
+          <h3>Billing &amp; process automation</h3>
+          <p>AI-enabled automation using OCR and NLP to remove manual document processing bottlenecks.</p>
+          <div class="impl-outcome">Outcome: 40% faster processing, 40% fewer manual billing errors.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="contact">
+  <div class="wrap" data-reveal>
+    <div class="contact-card">
+      <div>
+        <h2>Let's talk implementation</h2>
+        <p>Open to Implementation Manager, Delivery Lead and Consulting roles across healthcare, SaaS and regulated industries.</p>
+        <div class="contact-links">
+          <a href="mailto:eromoseleugege@gmail.com">eromoseleugege@gmail.com</a>
+          <a href="tel:+447543731958">+44 7543 731958</a>
+          <a href="https://linkedin.com/in/eromoseleugege" target="_blank" rel="noopener">linkedin.com/in/eromoseleugege</a>
+          <span>Leeds, UK</span>
+        </div>
+      </div>
+      <div class="qr-box">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=mailto:eromoseleugege@gmail.com" alt="QR code to email Eromosele" loading="lazy">
+        <p>Scan to email me</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Eromosele Ugege — Implementation Specialist</p>
+    <div class="social-row">
+      <a href="mailto:eromoseleugege@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/eromoseleugege" target="_blank" rel="noopener">LinkedIn</a>
+      <span>© 2026</span>
+    </div>
+  </div>
+</footer>
+
+<button class="chat-toggle" id="chatToggle" aria-label="Ask about Eromosele's experience">Ask about my experience</button>
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head">
+    <div class="t">Ask about my experience</div>
+    <div class="s">A small retrieval-based assistant built over my CV. Not a full AI, just a demo.</div>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-chips" id="chatChips">
+    <span data-q="What's your NHS experience?">NHS experience</span>
+    <span data-q="What AI experience do you have?">AI experience</span>
+    <span data-q="Do you know SQL?">SQL skills</span>
+    <span data-q="How can I contact you?">Contact</span>
+  </div>
+  <div class="chat-input-row">
+    <input type="text" id="chatInput" placeholder="Ask a question...">
+    <button id="chatSend">Send</button>
+  </div>
+</div>
+
+<script>
+  var els = document.querySelectorAll('[data-reveal]');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, { threshold: 0.12 });
+  els.forEach(function(el){ io.observe(el); });
+</script>
+
+<script>
+(function(){
+  var KB = [
+    { id: "intro", topic: "Who is Eromosele", text: "I'm an Implementation Specialist working across software, AI and consulting delivery, based in Leeds, UK, with 5+ years leading enterprise SaaS and ERP implementations." },
+    { id: "current_role", topic: "Current role", text: "I'm currently the Digital Implementation Manager at Leeds Community Healthcare NHS Trust since December 2024, the sole implementation lead for digital platforms across 63 services." },
+    { id: "nhs_project", topic: "Patient Information Hub project", text: "At Leeds Community Healthcare NHS Trust I owned the Patient Information Hub end to end, a SaaS platform for more than 120 stakeholders, delivered on time and in scope with over 80% user satisfaction at go live." },
+    { id: "nhs_concurrent", topic: "Concurrent delivery at the NHS Trust", text: "I ran three concurrent NHS workstreams, CMS build, RPA automation and system integrations, against milestones and owners, with zero schedule slippage across any of them." },
+    { id: "nhs_stakeholders", topic: "Stakeholder management at the NHS Trust", text: "I was the single point of contact across IT, clinical and vendor teams at the NHS Trust, cutting issues in the first few weeks after go live by around 30%." },
+    { id: "nhs_governance", topic: "Governance and playbooks", text: "I build RAID logs, cutover plans and governance packs that hold up under steering group scrutiny, and put together reusable playbooks so each implementation runs faster than the last." },
+    { id: "pegis_role", topic: "Pegis Global role", text: "Before the NHS Trust I was an IT Project Manager at Pegis Global from October 2020 to September 2024, running enterprise Workday ERP and CRM implementations across business units with competing priorities." },
+    { id: "pegis_delivery", topic: "Pegis Global delivery detail", text: "At Pegis Global I delivered Workday ERP and CRM implementations end to end, from onboarding through configuration, testing, cutover and hypercare, with zero disruption during a phased cutover to hybrid cloud for critical services." },
+    { id: "pegis_stakeholders", topic: "Pegis Global stakeholder work", text: "I built structured risk logs at Pegis Global and used them to push back on scope when priorities conflicted, and ran workshops and governance forums with Finance, HR and Operations leadership." },
+    { id: "pegis_mentoring", topic: "Mentoring at Pegis Global", text: "I mentored a Business Analyst and supported junior colleagues through requirements gathering and configuration, and authored business cases for CRM and system enhancements that secured leadership approval." },
+    { id: "ipnx_role", topic: "IPNX Telecoms role", text: "Earlier in my career I was an IT Project Manager and Customer Experience Analyst at IPNX Telecoms between April 2017 and August 2020." },
+    { id: "ipnx_automation", topic: "AI and automation experience", text: "At IPNX Telecoms I delivered AI enabled automation including OCR and NLP for document processing, cutting manual processing time by 40% and reducing manual billing errors by 40% through a digital workflow redesign." },
+    { id: "education", topic: "Education", text: "I hold an MSc in Business Analytics from Manchester Metropolitan University, awarded in 2023, and a BEng in Electrical and Electronics Engineering from the University of Benin, Nigeria, awarded in 2016." },
+    { id: "certifications", topic: "Certifications", text: "I hold PRINCE2 Practitioner and PRINCE2 Agile Foundation certifications from AXELOS, and I've completed the Workday in Action Series." },
+    { id: "skills_delivery", topic: "Delivery skills", text: "My core delivery skills include enterprise SaaS implementation, multi site and multi customer delivery, and running discovery and requirements workshops." },
+    { id: "skills_ai", topic: "AI and automation skills", text: "My AI and automation experience includes RPA, OCR and NLP based automation projects. I haven't yet worked professionally on a generative AI or large language model project, though I built this chatbot as a hands on exercise in retrieval based AI implementation." },
+    { id: "skills_consulting", topic: "Consulting skills", text: "I work as a trusted advisor to executive sponsors, translating clinical and operational complexity into a plan the team can act on, and pushing back respectfully when the data says otherwise." },
+    { id: "skills_coaching", topic: "Coaching skills", text: "I coach service leads and mentor junior colleagues, building playbooks and SOPs so a team can keep running a system without me in the room." },
+    { id: "skills_governance", topic: "Governance and method skills", text: "My governance skills include RAID reporting, risk identification and resolution, and structured delivery using PRINCE2 and Agile methods." },
+    { id: "sql_data", topic: "SQL and data skills", text: "I've used SQL to validate and reconcile source and target datasets during cutover and migration, both in my NHS work and during Workday ERP and CRM implementations at Pegis Global." },
+    { id: "domain_gaps", topic: "What I haven't directly worked on", text: "I haven't directly worked in the debt purchase or collections industry, and haven't implemented e-rostering, workforce scheduling platforms, or core EPR and EHR clinical systems specifically, though my NHS and enterprise SaaS delivery experience is closely transferable." },
+    { id: "contact", topic: "Contact details", text: "You can reach me by email at eromoseleugege@gmail.com, by phone at +44 7543 731958, or on LinkedIn. I'm based in Leeds, UK, and open to Implementation Manager, Delivery Lead and Consulting roles across healthcare, SaaS and regulated industries." },
+    { id: "differentiator", topic: "What makes me different", text: "I treat adoption, not go live, as the real measure of success. I run the training and change communications myself rather than handing them off, and build playbooks so a rollout keeps running well after I move on." }
+  ];
+
+  var STOPWORDS = {"a":1,"an":1,"the":1,"is":1,"are":1,"was":1,"were":1,"be":1,"been":1,"of":1,"to":1,"in":1,"on":1,"at":1,"for":1,"with":1,"and":1,"or":1,"as":1,"by":1,"from":1,"that":1,"this":1,"it":1,"his":1,"he":1,"him":1,"has":1,"have":1,"had":1,"do":1,"does":1,"did":1,"what":1,"who":1,"how":1,"you":1,"your":1,"can":1,"i":1,"about":1,"tell":1,"me":1,"please":1};
+
+  function tokenize(text){
+    return text.toLowerCase().replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(function(t){ return t && !STOPWORDS[t]; });
+  }
+
+  function buildIndex(docs){
+    var df = {};
+    var docTokens = docs.map(function(d){ return tokenize(d.topic + " " + d.text); });
+    docTokens.forEach(function(tokens){
+      var seen = {};
+      tokens.forEach(function(t){ seen[t] = 1; });
+      Object.keys(seen).forEach(function(t){ df[t] = (df[t] || 0) + 1; });
+    });
+    var N = docs.length;
+    var idf = {};
+    Object.keys(df).forEach(function(t){ idf[t] = Math.log((N + 1) / (df[t] + 1)) + 1; });
+    var vectors = docTokens.map(function(tokens){
+      var tf = {};
+      tokens.forEach(function(t){ tf[t] = (tf[t] || 0) + 1; });
+      var vec = {};
+      Object.keys(tf).forEach(function(t){ vec[t] = (tf[t] / tokens.length) * (idf[t] || 0); });
+      return vec;
+    });
+    return { idf: idf, vectors: vectors };
+  }
+
+  function vectorize(text, idf){
+    var tokens = tokenize(text);
+    if (tokens.length === 0) return {};
+    var tf = {};
+    tokens.forEach(function(t){ tf[t] = (tf[t] || 0) + 1; });
+    var vec = {};
+    Object.keys(tf).forEach(function(t){ vec[t] = (tf[t] / tokens.length) * (idf[t] || 0.0001); });
+    return vec;
+  }
+
+  function cosineSim(a, b){
+    var dot = 0, na = 0, nb = 0;
+    Object.keys(a).forEach(function(k){ dot += (a[k] || 0) * (b[k] || 0); na += a[k] * a[k]; });
+    Object.keys(b).forEach(function(k){ nb += b[k] * b[k]; });
+    if (na === 0 || nb === 0) return 0;
+    return dot / (Math.sqrt(na) * Math.sqrt(nb));
+  }
+
+  var index = buildIndex(KB);
+
+  function search(query, topK){
+    var qvec = vectorize(query, index.idf);
+    var scored = KB.map(function(d, i){ return { doc: d, score: cosineSim(qvec, index.vectors[i]) }; });
+    scored.sort(function(a, b){ return b.score - a.score; });
+    return scored.slice(0, topK || 2);
+  }
+
+  function composeAnswer(query){
+    var results = search(query, 2).filter(function(r){ return r.score > 0.04; });
+    if (results.length === 0){
+      return "I don't have a good answer for that from Eromosele's CV. Try asking about his NHS work, AI and automation projects, certifications, or email him directly at eromoseleugege@gmail.com.";
+    }
+    return results.map(function(r){ return r.doc.text; }).join(" ");
+  }
+
+  var panel = document.getElementById('chatPanel');
+  var toggle = document.getElementById('chatToggle');
+  var body = document.getElementById('chatBody');
+  var input = document.getElementById('chatInput');
+  var send = document.getElementById('chatSend');
+  var chips = document.getElementById('chatChips');
+  var greeted = false;
+
+  function addMsg(text, who){
+    var div = document.createElement('div');
+    div.className = 'chat-msg ' + who;
+    div.textContent = text;
+    body.appendChild(div);
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function ask(q){
+    if (!q) return;
+    addMsg(q, 'user');
+    input.value = '';
+    setTimeout(function(){
+      addMsg(composeAnswer(q), 'bot');
+    }, 300);
+  }
+
+  toggle.addEventListener('click', function(){
+    panel.classList.toggle('open');
+    if (!greeted){
+      addMsg("Hi, I'm a small assistant built over Eromosele's CV. Ask me about his NHS work, AI and automation projects, skills, or how to get in touch.", 'bot');
+      greeted = true;
+    }
+  });
+  send.addEventListener('click', function(){ ask(input.value.trim()); });
+  input.addEventListener('keydown', function(e){ if (e.key === 'Enter') ask(input.value.trim()); });
+  chips.addEventListener('click', function(e){
+    if (e.target && e.target.dataset && e.target.dataset.q){ ask(e.target.dataset.q); }
+  });
+})();
+</script>
+
+</body>
+</html>
